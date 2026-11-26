@@ -1,0 +1,23 @@
+services:
+  openchamber:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: openchamber-superpowers:latest
+    container_name: openchamber
+    ports:
+      - "3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/openchamber:/home/openchamber/.config/openchamber
+      - ./data/opencode/share:/home/openchamber/.local/share/opencode
+      - ./data/opencode/state:/home/openchamber/.local/state/opencode
+      - ./data/opencode/config:/home/openchamber/.config/opencode
+      - ./opencode.json:/home/openchamber/.config/opencode/opencode.json
+      - ./data/ssh:/home/openchamber/.ssh
+      - ./workspaces:/home/openchamber/workspaces
+    environment:
+      OPENCHAMBER_UI_PASSWORD: ${OPENCHAMBER_UI_PASSWORD:?Set OPENCHAMBER_UI_PASSWORD before exposing OpenChamber through Docker}
+      # OPENCHAMBER_DISABLE_AUTOUPDATE: "1"
+    restart: unless-stopped
