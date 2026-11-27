@@ -19,5 +19,6 @@ services:
       - ./workspaces:/home/openchamber/workspaces
     environment:
       OPENCHAMBER_UI_PASSWORD: ${OPENCHAMBER_UI_PASSWORD:?Set OPENCHAMBER_UI_PASSWORD before exposing OpenChamber through Docker}
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY:-}
       # OPENCHAMBER_DISABLE_AUTOUPDATE: "1"
     restart: unless-stopped

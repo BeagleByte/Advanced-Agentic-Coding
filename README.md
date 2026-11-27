@@ -33,6 +33,33 @@ docker compose exec openchamber opencode run "use skill tool to list skills"
 - The standalone `opencode` CLI is installed to `/home/openchamber/.npm-global/bin`.
 - Data lives in host dirs (`./data`, `./workspaces`) and survives container rebuilds.
 
+## Models & Ollama Cloud
+
+OpenChamber shows a model picker when you create a session (and in session
+settings) — it lists the OpenCode catalog, and you can switch models at any time.
+
+**Ollama Cloud** (hosted API at `ollama.com`) is a built-in OpenCode provider
+(`ollama-cloud`). Enable it:
+
+1. Put your key in `.env` (get one at <https://ollama.com/settings/keys>):
+
+   ```bash
+   OLLAMA_API_KEY=your-ollama-cloud-key
+   ```
+
+2. Recreate the container: `sudo docker compose up -d`
+
+Models like `ollama-cloud/deepseek-v4-pro`, `ollama-cloud/kimi-k3`, and
+`ollama-cloud/glm-5.3` then appear in the OpenChamber model picker and in the
+CLI (`docker compose exec openchamber opencode models`).
+
+Alternative: `docker compose exec openchamber opencode auth login` → choose
+**Ollama Cloud** and paste the key (stored in the mounted `./data/opencode/share`).
+
+Other catalog providers (OpenAI, Anthropic, OpenRouter, local Ollama at
+`host.docker.internal:11434`, ...) work the same way — connect once, then pick
+the model per session.
+
 ## Updates
 
 Two levels, both network-dependent:
