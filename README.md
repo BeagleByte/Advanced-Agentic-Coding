@@ -60,6 +60,32 @@ Other catalog providers (OpenAI, Anthropic, OpenRouter, local Ollama at
 `host.docker.internal:11434`, ...) work the same way — connect once, then pick
 the model per session.
 
+## Mounting host projects
+
+The container sees your host project at `/home/openchamber/project`. Set the
+host path in `.env`:
+
+```bash
+PROJECT_DIR=/home/argonaut/PycharmProjects
+```
+
+Recreate: `sudo docker compose up -d`, then in OpenChamber pick the folder
+`/home/openchamber/project` when creating a session. Without `PROJECT_DIR`,
+an empty `./project` dir in this repo is mounted instead.
+
+Add more projects by appending bind mounts to `docker-compose.yml`, e.g.:
+
+```yaml
+- /home/argonaut/Documents/OtherRepo:/home/openchamber/otherrepo
+```
+
+Notes:
+
+- The container runs as uid 1000, so host files owned by your user work
+  directly; root-owned projects need `sudo chown -R $USER:` first.
+- Symlinks into `./workspaces` do not work across the bind mount — add a real
+  bind mount for each project instead.
+
 ## Updates
 
 Two levels, both network-dependent:

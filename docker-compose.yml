@@ -17,6 +17,7 @@ services:
       - ./opencode.json:/home/openchamber/.config/opencode/opencode.json
       - ./data/ssh:/home/openchamber/.ssh
       - ./workspaces:/home/openchamber/workspaces
+      - ${PROJECT_DIR:-./project}:/home/openchamber/project
     environment:
       OPENCHAMBER_UI_PASSWORD: ${OPENCHAMBER_UI_PASSWORD:?Set OPENCHAMBER_UI_PASSWORD before exposing OpenChamber through Docker}
       OLLAMA_API_KEY: ${OLLAMA_API_KEY:-}
