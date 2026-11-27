@@ -9,11 +9,12 @@ One Docker image combining:
 ## Quick start
 
 ```bash
-cd ~/Advanced-Agentic-Coding
-OPENCHAMBER_UI_PASSWORD="$(openssl rand -base64 24)" docker compose up -d --build
+cd ~/Documents/Advanced-Agentic-Coding
+sudo docker compose up -d --build
 ```
 
-Open `http://localhost:3000`, log in with the generated password, create a session
+The UI password is stored in `.env` (created on setup; `sudo cat .env` to view it).
+Open `http://localhost:3000`, log in with that password, create a session
 and ask: *"Tell me about your superpowers"*. Skills such as `brainstorming` should
 trigger automatically.
 
